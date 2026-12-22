@@ -17,6 +17,10 @@ from extract_utils.main import (
 )
 
 blob_fixups: blob_fixups_user_type = {
+    # Only boost SDR content when HDR fills at least half the screen.
+    'vendor/etc/displayconfig/display_id_4630946736638489729.xml': blob_fixup()
+        .regex_replace(r'<minimumHdrPercentOfScreen>0</minimumHdrPercentOfScreen>',
+                       '<minimumHdrPercentOfScreen>0.5</minimumHdrPercentOfScreen>'),
     'vendor/etc/init/init.batterysecret.rc': blob_fixup()
         .regex_replace('.*seclabel u:r:batterysecret:s0\n', ''),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
